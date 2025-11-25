@@ -1,0 +1,363 @@
+body {
+    font-family: Arial, sans-serif;
+    background: url("img/background.png") repeat;
+    background-size: 320px;
+    margin: 0;
+    padding: 0;
+}
+
+/* HEADER */
+.center-header {
+    text-align: center;
+    padding: 10px 20px;
+    background: url("img/background.png") repeat;
+    background-size: 320px;
+}
+
+.center-header h1 {
+    font-size: 40px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    color: #333;
+    font-weight: 700;
+}
+
+.center-header p {
+    font-size: 18px;
+    color: #444;
+    max-width: 650px;
+    margin: 5px auto;
+    line-height: 1.4;
+}
+
+.header-logo {
+    width: 420px;
+    margin-bottom: -10px;
+}
+
+/* CARD-STYLE SECTION HEADER */
+.section-header {
+    background: #F7C6D9;
+    padding: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    margin: 25px auto 0 auto;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 900px;
+    text-align: center;
+    font-weight: bold;
+    color: black;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* NORMAL (non-accordion) CONTENT BOX */
+.section-content {
+    background: #F7C6D9;
+    width: 90%;
+    max-width: 900px;
+    margin: 10px auto 20px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.section-content p,
+.section-content ul {
+    font-size: 18px;
+    color: #333;
+    line-height: 1.6;
+}
+
+.section-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.section-content ul li {
+    margin: 8px 0;
+}
+
+/* JS-based dropdown (still works for other parts) */
+.section-content.show {
+    display: block !important;
+}
+
+/* IMAGES */
+.cycle-image,
+.info-image {
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+    margin: 20px auto;
+    display: block;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* VIDEOS */
+.responsive-video {
+    width: 100%;
+    max-width: 850px;
+    border-radius: 15px;
+    margin: 20px auto;
+    display: block;
+}
+
+/* QUIZ CARD */
+.interactive {
+    width: 90%;
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #F7C6D9;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.quiz button {
+    margin: 10px 0;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #F7C6D9;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    width: 100%;
+    background: #F7C6D9;
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+    color: #444;
+    border-radius: 0;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ===================== */
+/*  ACCORDION (NO JS)   */
+/* ===================== */
+
+.accordion-box {
+    background: #F7C6D9;
+    padding: 25px 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 900px;
+    margin: 25px auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* hidden checkbox */
+.toggle {
+    display: none;
+}
+
+/* clickable title */
+.section-title {
+    display: block;
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    padding-bottom: 10px;
+    color: black;
+}
+
+/* accordion content (initially collapsed) — centered */
+.accordion-box .section-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    text-align: center;      /* centers ALL text inside */
+    width: 100%;             /* ensures full width inside box */
+    padding: 0 20px;         /* equal horizontal spacing */
+    margin: 0 auto;          /* force centering */
+    background: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+} 
+
+
+/* ★ FIX: REMOVE inner card box look ONLY for accordion */
+.accordion-box .section-content {
+    background: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    padding-bottom: 0;
+}
+
+/* expanded when checked */
+.toggle:checked ~ .section-content {
+    max-height: 2000px;
+    padding-top: 15px;
+}
+
+/* ===================== */
+/*  ACCORDION (NO JS)    */
+/* ===================== */
+
+.accordion-box {
+    background: #F7C6D9;
+    padding: 25px 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 900px;
+    margin: 25px auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-align: center; /* centers everything inside */
+}
+
+/* hidden checkbox */
+.toggle {
+    display: none;
+}
+
+/* clickable title */
+.section-title {
+    display: block;
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    padding-bottom: 10px;
+    color: black;
+}
+
+/* accordion content (collapsed by default) */
+.accordion-box .section-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    text-align: center;
+    width: 100%;
+    padding: 0 20px;
+    margin: 0 auto;
+
+    /* remove inner box look */
+    background: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding-bottom: 0;
+}
+
+/* expanded when checked */
+.toggle:checked ~ .section-content {
+    max-height: 2000px;
+    padding-top: 15px;
+}
+
+/* QUIZ BUTTON (Start Quiz + Try Again) */
+.quiz-btn {
+    background: white !important;      /* button color */
+    color: black !important;          /* pinkish text to match theme */
+    border: 2px solid #F7C6D9;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.2s ease;
+}
+
+.quiz-btn:hover {
+    background: #ffe6f0;               /* soft pink hover */
+    color: #9b3c5d;
+}
+
+/* QUIZ OPTION BUTTONS */
+.quiz button {
+    background: #f4a8c2;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px;
+    transition: 0.2s ease;
+}
+
+.quiz button:hover {
+    background: #e289aa;
+}
+
+
+/* QUIZ INNER TEXT */
+.quiz p {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+/* QUIZ OPTION BUTTONS (True/False/etc.) */
+.quiz button {
+    background: white !important;        /* white buttons */
+    color: black !important;             /* black text */
+    border: 2px solid #F7C6D9;           /* soft pink border */
+    padding: 8px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+/* HOVER EFFECT */
+.quiz button:hover {
+    background: #f7d3e2;                 /* soft light pink hover */
+    color: black;
+}
+
+/* HEADER LAYOUT (stacks boxes vertically) */
+.header-section {
+    width: 100%;
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* HEADER BOX */
+.header-box {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 40px 20px;
+
+    background: #f7d3e2; /* plain pink, no blur, no transparency */
+
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    text-align: center;
+}
+
+
+/* Logo */
+.header-logo {
+    width: px;
+    margin-bottom: 15px;
+}
+
+/* Title */
+.header-box h1 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+/* Description */
+.header-box p {
+    font-size: 18px;
+    color: #333;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.5;
+}

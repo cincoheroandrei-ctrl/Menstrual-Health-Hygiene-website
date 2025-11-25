@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reproductive Health Awareness - Menstrual Health and Hygiene</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container"><!-- EVERYTHING is centered inside this container -->
+
+ <!-- HEADER -->
+<div class="header-box">
+    <img src="img/logo5.png" alt="Logo" class="header-logo">
+    <h1>Menstrual Health and Hygiene</h1>
+    <p><strong>
+        Learn about your body, stay healthy, and break the stigma.
+        This section is for everyone who menstruates.
+    </strong></p>
+</div>
+
+
+    <!-- WHAT IS MENSTRUATION -->
+<section class="accordion-box">
+
+    <input type="checkbox" id="menstruation-toggle" class="toggle">
+
+    <label for="menstruation-toggle" class="section-title">
+        What is Menstruation?
+    </label>
+
+    <div class="section-content">
+        <p>
+            Menstruation is the monthly shedding of the uterine lining, which results in vaginal bleeding.
+            It usually starts between ages 9 and 15 and is a normal sign that the body is growing and becoming
+            capable of pregnancy in the future. The period lasts around 3–7 days for most women.
+        </p>
+
+        <video class="responsive-video" controls>
+            <source src="video/Commercial_Mens.mov2 (1).mov3 (1) (1).mov1.mov" type="video/mp4">
+        </video>
+    </div>
+
+</section>
+
+    <!-- THE MENSTRUAL CYCLE -->
+<section class="accordion-box">
+
+    <input type="checkbox" id="cycle-toggle" class="toggle">
+
+    <label for="cycle-toggle" class="section-title">
+        The Menstrual Cycle
+    </label>
+
+    <div class="section-content">
+
+        <p>The cycle repeats every 21–35 days and has four phases:</p>
+
+        <img src="img/Menstrual_cycle2.png"
+             alt="Four phases of the menstrual cycle"
+             class="cycle-image">
+
+        <ul>
+            <li><strong>Menstruation (Days 1–5):</strong> Bleeding occurs as the uterine lining sheds.</li>
+            <li><strong>Follicular Phase (Days 1–13):</strong> The body prepares for ovulation.</li>
+            <li><strong>Ovulation (Around Day 14):</strong> An egg is released from the ovary.</li>
+            <li><strong>Luteal Phase (Days 15–28):</strong> The body prepares for pregnancy.</li>
+        </ul>
+
+        <p>Cycles vary—tracking your cycle helps you understand your own pattern.</p>
+
+    </div>
+
+</section>
+
+
+    <!-- HYGIENE & SELF-CARE -->
+    <section class="accordion-box">
+
+    <input type="checkbox" id="hygiene-toggle" class="toggle">
+
+    <label for="hygiene-toggle" class="section-title">
+        Hygiene and Self-Care
+    </label>
+
+    <div class="section-content">
+
+        <p>Good hygiene prevents infection and helps you stay comfortable:</p>
+
+        <ul>
+            <li>Use clean products: pads, tampons, menstrual cups, or period underwear.</li>
+            <li>Change products every 4–8 hours.</li>
+            <li>Wash hands before and after handling period items.</li>
+            <li>Shower daily and use mild soap.</li>
+            <li>Stay hydrated, exercise, and eat balanced meals.</li>
+            <li>Dispose of products properly (wrap and throw away).</li>
+        </ul>
+
+        <p>You can swim, exercise, or have sex during your period (use protection).</p>
+
+    </div>
+
+</section>
+
+    <!-- COMMON ISSUES -->
+   <section class="accordion-box">
+
+    <input type="checkbox" id="issues-toggle" class="toggle">
+
+    <label for="issues-toggle" class="section-title">
+        Common Issues and When to Seek Help
+    </label>
+
+    <div class="section-content">
+
+        <p>Most period symptoms are normal and manageable:</p>
+
+        <ul>
+            <li><strong>Cramps:</strong> Use a heating pad or take pain relievers.</li>
+            <li><strong>PMS:</strong> Mood swings and bloating caused by hormonal changes.</li>
+            <li><strong>Irregular Periods:</strong> Common in teens but see a doctor if very irregular.</li>
+            <li><strong>Myth Busting:</strong> Periods don't make you “unclean.” Severe pain or heavy bleeding requires medical attention.</li>
+        </ul>
+
+        <p>If symptoms are severe, consult a healthcare professional.</p>
+
+    </div>
+
+</section>
+
+    <!-- QUIZ -->
+  <section class="accordion-box">
+
+    <input type="checkbox" id="quiz-toggle" class="toggle">
+
+    <label for="quiz-toggle" class="section-title">
+        Test Your Knowledge: Menstrual Myths Quiz
+    </label>
+
+    <div class="section-content">
+
+        <!-- START QUIZ BUTTON -->
+        <button onclick="showQuiz()" class="quiz-btn">
+            Start Quiz
+        </button>
+
+        <!-- QUIZ WILL APPEAR HERE -->
+        <div id="quiz" class="quiz"></div>
+
+        <!-- SCORE -->
+        <p id="score"></p>
+
+    </div>
+
+</section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 Reproductive Health Awareness. Information is for educational purposes only. Consult a doctor for medical advice.</p>
+    </footer>
+
+</div> <!-- end container -->
+
+<script>
+    const quizData = [
+        {   
+            question: "True or False: You can't swim during your period.",
+            options: ["True", "False"],
+            correct: 1,
+            explanation: "You can swim safely with a tampon or menstrual cup."
+        },
+        {
+            question: "True or False: Periods sync with friends.",
+            options: ["True", "False"],
+            correct: 1,
+            explanation: "This is a myth. Periods do not biologically sync."
+        },
+        {
+            question: "Which phase involves the release of an egg?",
+            options: ["Menstruation", "Follicular", "Ovulation", "Luteal"],
+            correct: 2,
+            explanation: "Ovulation occurs when an egg is released from the ovary."
+        }
+    ];
+
+    let score = 0;
+
+    function showQuiz() {
+        const quizContainer = document.getElementById('quiz');
+        quizContainer.innerHTML = "";
+        score = 0;
+
+        quizData.forEach((q, index) => {
+            const questionBlock = document.createElement('div');
+            questionBlock.innerHTML = `<p><strong>${index + 1}. ${q.question}</strong></p>`;
+
+            q.options.forEach((option, i) => {
+                const btn = document.createElement('button');
+                btn.textContent = option;
+                btn.onclick = () => checkAnswer(index, i);
+                questionBlock.appendChild(btn);
+            });
+
+            const result = document.createElement('p');
+            result.id = 'result' + index;
+            result.className = 'result';
+            result.style.display = 'none';
+            questionBlock.appendChild(result);
+
+            quizContainer.appendChild(questionBlock);
+        });
+    }
+
+    function checkAnswer(questionIndex, chosenIndex) {
+        const q = quizData[questionIndex];
+        const result = document.getElementById('result' + questionIndex);
+
+        if (chosenIndex === q.correct) {
+            result.textContent = "✅ Correct! " + q.explanation;
+            result.style.color = "green";
+            score++;
+        } else {
+            result.textContent = "❌ Incorrect. " + q.explanation;
+            result.style.color = "red";
+        }
+        result.style.display = 'block';
+
+        document.getElementById('score').textContent =
+            `Your current score: ${score}/${quizData.length}`;
+    }
+
+    function toggleSection(sectionId) {
+        const section = document.getElementById(sectionId);
+        section.classList.toggle('show');
+    }
+</script>
+
+</body>
+</html>
